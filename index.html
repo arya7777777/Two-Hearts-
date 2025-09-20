@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Hamster Love Apology Ride - Complete Journey</title>
+<style>
+  :root{
+    --night1:#0a0a2e; --night2:#1a1a5e; --night3:#2d2d7a; 
+    --panel:rgba(255,255,255,.18); --ink:#161431; --gold:#ffd86b; 
+    --love:#ff6b9d; --dream:#e1bee7; --sunset:#ff9800;
+  }
+  
+  * { box-sizing:border-box; }
+  
+  html,body{
+    margin:0; height:100%; 
+    font-family:'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;
+    color:#fff; 
+    background: linear-gradient(135deg, #1a1a5e 0%, #0a0a2e 50%, #2d2d7a 100%);
+    overflow:hidden; position:relative;
+  }
+  
+  /* Night sparkles */
+  body::before {
+    content:''; position:absolute; inset:0; z-index:-1;
+    background: radial-gradient(1px 1px at 20% 30%, #fff, transparent),
+                radial-gradient(1px 1px at 40% 70%, rgba(255,255,255,0.6), transparent),
+                radial-gradient(1px 1px at 90% 40%, #fff, transparent),
+                radial-gradient(1px 1px at 50% 50%, rgba(255,255,255,0.4), transparent);
+    background-repeat: repeat;
+    background-size: 300px 300px, 200px 200px, 150px 150px, 100px 100px;
+    animation: nightSparkle 25s linear infinite;
+  }
+  
+  @keyframes nightSparkle {
+    0%, 100% { transform:translate(0); opacity:0.8; }
+    50% { transform:translate(-30px, -30px); opacity:1; }
+  }
+  
+  #game{ position:fixed; inset:0; display:block; z-index:0; background:transparent; touch-action:none; }
+
+  .hud{
+    position:fixed; left:50%; top:16px; transform:translateX(-50%); z-index:4;
+    display:flex; gap:15px; padding:15px 20px; border-radius:20px;
+    background: linear-gradient(135deg, rgba(255,255,255,0.25), rgba(138,43,226,0.15));
+    border:2px solid rgba(255,255,255,.35); backdrop-filter:blur(15px);
+    box-shadow: 0 20px 40px rgba(138,43,226,.25);
+  }
+  
+  .title{
+    font-weight:900; letter-spacing:.08em; font-size:clamp(20px,4.8vw,32px);
+    background: linear-gradient(135deg, #fff 0%, #e6e6fa 25%, #dda0dd 50%, #fff 75%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    text-shadow: 0 0 20px rgba(255,255,255,.4); white-space:nowrap;
+  }
+
+  .controls{
+    position:fixed; left:50%; bottom:20px; transform:translateX(-50%); z-index:4;
+    display:flex; gap:15px; padding:15px; border-radius:20px;
+    background: linear-gradient(135deg, rgba(255,255,255,0.25), rgba(138,43,226,0.15));
+    border:2px solid rgba(255,255,255,.3); backdrop-filter:blur(15px);
+    box-shadow: 0 20px 40px rgba(0,0,0,.35);
+  }
+  
+  .pad{
+    min-width:95px; min-height:70px; border-radius:18px; border:none; cursor:pointer;
+    font-weight:900; color:var(--ink); font-size:16px; position:relative;
+    background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 50%, #90caf9 100%);
+    box-shadow: 0 10px 25px rgba(33,150,243,.35);
+    touch-action:manipulation; transition:all 0.3s ease;
+  }
+  
+  .pad:hover { transform:translateY(-3px) scale(1.05); }
+  .pad:active { transform:translateY(0) scale(0.98); }
+  
+  .pad.nitro{ 
+    background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 50%, #ffcc02 100%);
+    box-shadow: 0 10px 25px rgba(255,193,7,.4);
+  }
+
+  .bubble{
+    position:fixed; z-index:5; transform:translate(-50%,-100%); pointer-events:auto;
+    width:min(94vw,520px); 
+    background: linear-gradient(135deg, rgba(255,255,255,0.25), rgba(138,43,226,0.15));
+    border:2px solid rgba(255,255,255,.3); border-radius:22px; padding:18px;
+    box-shadow: 0 25px 60px rgba(138,43,226,.3);
+    backdrop-filter:blur(20px);
+  }
+  
+  .b-title{ 
+    font-weight:900; letter-spacing:.06em; margin:0 0 12px; font-size:18px;
+    background: linear-gradient(135deg, #fff 0%, #e6e6fa 50%, #dda0dd 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    line-height:1.4; white-space:nowrap; overflow:visible;
+  }
+  
+  .choices{ 
+    display:flex; flex-wrap:wrap; gap:12px; position:relative; 
+    min-height:80px; padding:10px 0;
+  }
+  
+  .choice{
+    appearance:none; border:none; cursor:pointer; padding:12px 16px; border-radius:16px; 
+    font-weight:800; color:#161431; font-size:14px; position:relative;
+    background: linear-gradient(135deg, #fce4ec 0%, #f8bbd9 50%, #f48fb1 100%);
+    box-shadow: 0 8px 20px rgba(244,143,177,.4);
+    transition:all 0.3s ease; white-space:nowrap;
+  }
+  
+  .choice:hover { transform:translateY(-2px) scale(1.03); }
+  
+  .choice.blue{ 
+    background: linear-gradient(135deg, #e3f2fd 0%, #90caf9 50%, #42a5f5 100%);
+  }
+  .choice.red{  
+    background: linear-gradient(135deg, #ffebee 0%, #ef9a9a 50%, #e57373 100%);
+  }
+  .choice.pink{ 
+    background: linear-gradient(135deg, #fce4ec 0%, #f8bbd9 50%, #f48fb1 100%);
+  }
+  
+  /* Enhanced teasing buttons - WILL MOVE! */
+  .choice.run{
+    position:absolute !important;
+    background: linear-gradient(135deg, #fff9c4 0%, #ffeb3b 50%, #ffc107 100%) !important;
+    box-shadow: 0 8px 20px rgba(255,193,7,.5) !important;
+    animation: teasePulse 1s ease-in-out infinite !important;
+    z-index:10 !important;
+    transition: transform 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55) !important;
+  }
+  
+  @keyframes teasePulse {
+    0%, 100% { box-shadow: 0 8px 20px rgba(255,193,7,.5); }
+    50% { box-shadow: 0 12px 30px rgba(255,193,7,.7); }
+  }
+  
+  .helmet{
+    display:inline-flex; align-items:center; gap:10px; padding:12px 18px; border-radius:16px; 
+    font-weight:900; color:#161431; font-size:14px;
+    background: linear-gradient(135deg, #fff8e1 0%, #ffe082 50%, #ffd54f 100%);
+    border:none; cursor:pointer; box-shadow: 0 8px 20px rgba(255,213,79,.4);
+    transition:all 0.3s ease;
+  }
+  
+  .helmet:hover { transform:translateY(-2px) scale(1.03); }
+  
+  .row{ display:flex; gap:12px; flex-wrap:wrap; margin-top:12px; }
+  .hide{ display:none; }
+
+  /* Park and apology styles */
+  .park-overlay, .home-overlay {
+    position:fixed; inset:0; z-index:6; display:none; align-items:center; justify-content:center;
+    background: linear-gradient(135deg, rgba(6,10,18,.85), rgba(25,32,72,.75));
+    backdrop-filter:blur(12px);
+  }
+  
+  .park-card, .home-card {
+    width:min(96vw,1000px); height:min(92vh,700px); 
+    background: linear-gradient(135deg, rgba(255,255,255,0.2), rgba(138,43,226,0.1));
+    border:3px solid rgba(255,255,255,.3); border-radius:25px; padding:25px;
+    box-shadow: 0 40px 100px rgba(138,43,226,.4);
+    backdrop-filter:blur(25px); overflow-y:auto;
+  }
+  
+  .park-title, .home-title {
+    margin:8px 0 15px; font-size:clamp(24px,5vw,42px); font-weight:900; letter-spacing:.4px;
+    background: linear-gradient(135deg, #fff 0%, #e6e6fa 25%, #dda0dd 50%, #fff 75%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    text-align:center;
+  }
+  
+  .apology-letter {
+    background: linear-gradient(135deg, rgba(255,255,255,0.15), rgba(138,43,226,0.08));
+    border:2px solid rgba(255,255,255,.3); border-radius:20px; padding:20px;
+    margin:20px 0; font-size:16px; line-height:1.8; color:#fff;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.1);
+  }
+  
+  .forgive-btn {
+    display:block; margin:20px auto; padding:15px 30px; border:none; border-radius:20px;
+    font-size:18px; font-weight:900; color:#fff;
+    background: linear-gradient(135deg, #ff6b9d 0%, #ff8cb8 50%, #ffb6e6 100%);
+    box-shadow: 0 15px 35px rgba(255,107,157,.5); cursor:pointer;
+    transition:all 0.3s ease;
+  }
+  
+  .forgive-btn:hover { transform:translateY(-3px) scale(1.05); }
+
+  /* Endless game styles */
+  .game-area {
+    display:flex; flex-wrap:wrap; gap:15px; justify-content:center; 
+    margin:20px 0; min-height:200px; padding:20px;
+    background: rgba(255,255,255,0.1); border-radius:20px;
+  }
+  
+  .game-icon {
+    width:80px; height:80px; border:none; border-radius:50%; cursor:pointer;
+    font-size:24px; background: linear-gradient(135deg, #fce4ec 0%, #f8bbd9 100%);
+    box-shadow: 0 8px 20px rgba(244,143,177,.4); transition:all 0.3s ease;
+  }
+  
+  .game-icon:hover { transform:scale(1.1); }
+  .game-icon.appeared { animation:popIn 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55); }
+  
+  @keyframes popIn {
+    0% { transform:scale(0) rotate(180deg); opacity:0; }
+    100% { transform:scale(1) rotate(0deg); opacity:1; }
+  }
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<div class="hud"><div class="title">Chalo ghool ghool.gumne chalee  </div></div>
+
+<!-- House bubble -->
+<div class="bubble" id="bubble-house">
+  <div class="b-title">Thandii Hai Nanuu jacket pehno </div>
+  <div class="choices">
+    <button class="choice pink" data-dress="pink">💖 Pink  Jacket</button>
+    <button class="choice red"  data-dress="red">❤️ Red Jacket</button>
+    <button class="choice blue" data-dress="blue">💙 Blue Jacket</button>
+  </div>
+  <div class="row" id="helmetRow" style="display:none;">
+    <button class="helmet" id="helmetBtn">🪖 Helmet Pehno</button>
+  </div>
+</div>
+
+<!-- Mall bubble -->
+<div class="bubble hide" id="bubble-mall">
+  <div class="b-title">🛍️ Mall Shopping Time!</div>
+  <div class="choices">
+    <button class="choice" data-buy="jacket">💖 New Pink Jacket</button>
+    <button class="choice" data-buy="broom">🧹 Jhaadu (Broom)</button>
+    <button class="choice" data-buy="teddy">🧸 Teddy Bear</button>
+  </div>
+</div>
+
+<!-- Restaurant bubble -->
+<div class="bubble hide" id="bubble-food">
+  <div class="b-title">🍽️ Choose Food (Catch Them!)</div>
+  <div class="choices" id="foodChoices">
+    <button class="choice" data-food="salad">🥗 Salad</button>
+    <button class="choice run" data-food="noodles" id="noodleBtn">🍜 Noodles</button>
+    <button class="choice run" data-food="pizza" id="pizzaBtn">🍕 Pizza</button>
+  </div>
+</div>
+
+<!-- Park with apology letter -->
+<div class="park-overlay" id="parkOverlay">
+  <div class="park-card">
+    <div class="park-title">Mujhe maaaf krnaa</div>
+    <div class="apology-letter">
+      <p><strong>Nannuuuuuuu ,</strong></p>
+      
+      <p>Nannuuuuu Im Reallly Sorry Mera bachaaaa mai acha insaan nhi hu jaise maine ap pe chillaya vo shi nhi tha mujhe maaf krnaa.</p>
+      
+      <p>Main aapko baaar baaar hurt krta rehta hu aur aaap mjhe har baar maaf krte ho kabi kabi darr lgta hai ki agar aap chor gye?  .</p>
+      
+      <p>Please Nannuuuu Mujhe chorna matt Mujhe aapka hi saharaa hai mujhe maaaf krdo please  im really sorry nannuu .</p>
+      
+      <p>Mujhe aapke face pe hamesha smile.chahiye but mai hi apko.preshan kr deta hu hamesha , Mai koshish krunga acha insaan banne ki Nannuu.</p>
+      
+      <p>Aaaap Mujhe maaaf kroge na Nanuu? please??? please mujhe maaf krna </p>
+      
+      <p><strong>Main <br>apka Star  </strong></p>
+    </div>
+    <button class="forgive-btn" id="forgiveBtn">Maine Maff Kiya Zuvu 💕</button>
+    div>
+    <button class="forgive-btn" id="forgiveBtn">Nahi abhi nhi </button>
+  </div>
+</div>
+
+<!-- Home endless game -->
+<div class="home-overlay" id="homeOverlay">
+  <div class="home-card">
+    <div class="home-title">🏡 Im Really Sorry Nannuu🏡</div>
+    <p style="text-align:center; font-size:18px; margin-bottom:20px;">
+      inpe click kro pehle ✨
+    </p>
+    <div class="game-area" id="gameArea">
+      <button class="game-icon" data-item="flower">🌸</button>
+    </div>
+    <p style="text-align:center; margin-top:20px;">
+      <button class="forgive-btn" id="closeHomeBtn">upar click kro fir chaloooo</button>
+    </p>
+  </div>
+</div>
+
+<div class="controls">
+  <button class="pad" id="left">⬅️ Left</button>
+  <button class="pad" id="right">Right ➡️</button>
+  <button class="pad nitro" id="nitro">🚀 Love Boost</button>
+</div>
+
+<script>
+console.log("Starting Complete Hamster Love Journey...");
+
+// Basic setup
+const canvas = document.getElementById('game');
+const ctx = canvas.getContext('2d');
+
+if (!ctx) {
+    alert('Canvas not supported!');
+} else {
+    console.log('Canvas ready');
+}
+
+function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas();
+
+// World positions - Added park
+const WORLD = {
+    house: 520,
+    mall: 1800,
+    food: 3000,
+    park: 3700,
+    newhome: 4400,
+    end: 4800
+};
+
+// Player
+const player = {
+    x: WORLD.house - 40,
+    y: 0,
+    vx: 0,
+    max: 7,
+    accel: 0.3,
+    friction: 0.08,
+    outfit: 'pink',
+    helmet: false
+};
+
+let camera = 0;
+
+// Input
+const keys = { left: false, right: false, nitro: false };
+
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'ArrowLeft' || e.key.toLowerCase() === 'a') {
+        keys.left = true;
+        e.preventDefault();
+    }
+    if (e.key === 'ArrowRight' || e.key.toLowerCase() === 'd') {
+        keys.right = true;
+        e.preventDefault();
+    }
+    if (e.key === ' ') {
+        keys.nitro = true;
+        e.preventDefault();
+    }
+});
+
+document.addEventListener('keyup', function(e) {
+    if (e.key === 'ArrowLeft' || e.key.toLowerCase() === 'a') keys.left = false;
+    if (e.key === 'ArrowRight' || e.key.toLowerCase() === 'd') keys.right = false;
+    if (e.key === ' ') keys.nitro = false;
+});
+
+// Button controls
+function setupButton(id, key) {
+    const btn = document.getElementById(id);
+    if (btn) {
+        ['touchstart', 'mousedown'].forEach(event => {
+            btn.addEventListener(event, e => { keys[key] = true; e.preventDefault(); });
+        });
+        ['touchend', 'mouseup'].forEach(event => {
+            btn.addEventListener(event, e => { keys[key] = false; e.preventDefault(); });
+        });
+    }
+}
+
+setupButton('left', 'left');
+setupButton('right', 'right');
+setupButton('nitro', 'nitro');
+
+// Sky messages - Enhanced and fixed overlapping
+const skyMessages = [
+    "Main bohot bura hu nannu ",
+    "Please apne staruu ko maaf krdiya kro ✨",
+    "Please forgive me 🙏💕",
+    "I promise aise chillaya nhi krunga 💖",
+    "My Pyaara Moon 💫",
+    "I miss you bchaaa 🌸"
+];
+
+const floatingTexts = [];
+
+function addSkyText(message) {
+    floatingTexts.push({
+        text: message,
+        x: canvas.width + 150,
+        y: 60 + Math.random() * 180,
+        vx: -0.7,
+        alpha: 0,
+        fadeIn: true,
+        life: 700
+    });
+}
+
+let messageIndex = 0;
+function addNextMessage() {
+    if (skyMessages.length > 0) {
+        addSkyText(skyMessages[messageIndex % skyMessages.length]);
+        messageIndex++;
+        setTimeout(addNextMessage, 8000 + Math.random() * 4000);
+    }
+}
+setTimeout(addNextMessage, 4000);
+
+function drawSkyText() {
+    ctx.save();
+    ctx.font = 'bold 22px system-ui';
+    
+    for (let i = floatingTexts.length - 1; i >= 0; i--) {
+        const txt = floatingTexts[i];
+        txt.x += txt.vx;
+        txt.life--;
+        
+        if (txt.fadeIn) {
+            txt.alpha += 0.012;
+            if (txt.alpha >= 0.8) {
+                txt.fadeIn = false;
+            }
+        } else if (txt.life < 150) {
+            txt.alpha -= 0.006;
+        }
+        
+        ctx.globalAlpha = txt.alpha;
+        ctx.fillStyle = 'rgba(255,255,255,0.95)';
+        ctx.strokeStyle = 'rgba(221,160,221,0.8)';
+        ctx.lineWidth = 2;
+        ctx.shadowColor = 'rgba(221,160,221,0.6)';
+        ctx.shadowBlur = 12;
+        ctx.strokeText(txt.text, txt.x, txt.y);
+        ctx.fillText(txt.text, txt.x, txt.y);
+        
+        if (txt.x < -600 || txt.life <= 0) {
+            floatingTexts.splice(i, 1);
+        }
+    }
+    ctx.restore();
+}
+
+function groundY(x) {
+    return canvas.height * 0.78 + Math.sin(x * 0.003) * 10;
+}
+
+// Game state
+let gameState = {
+    outfitChosen: false,
+    helmetOn: false,
+    mallDone: false,
+    foodDone: false,
+    parkVisited: false,
+    forgiven: false,
+    homeVisited: false,
+    gameComplete: false
+};
+
+// Particles
+const particles = [];
+
+function addHearts(x, y, count = 25) {
+    for (let i = 0; i < count; i++) {
+        particles.push({
+            x: x,
+            y: y,
+            vx: (Math.random() - 0.5) * 3,
+            vy: -(1 + Math.random() * 2.5),
+            life: 140,
+            maxLife: 140,
+            size: 0.5 + Math.random() * 0.8,
+            color: Math.random() > 0.5 ? 'rgba(255,105,180,0.9)' : 'rgba(221,160,221,0.9)'
+        });
+    }
+}
+
+function drawParticles() {
+    ctx.save();
+    for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.03;
+        p.life--;
+        
+        const alpha = p.life / p.maxLife;
+        ctx.globalAlpha = alpha;
+        ctx.translate(p.x, p.y);
+        ctx.scale(p.size, p.size);
+        ctx.rotate(-Math.PI / 4 + Math.sin(p.life * 0.1) * 0.2);
+        ctx.fillStyle = p.color;
+        ctx.shadowColor = p.color;
+        ctx.shadowBlur = 8;
+        
+        // Heart shape
+        ctx.beginPath();
+        ctx.moveTo(0, -10);
+        ctx.lineTo(10, 0);
+        ctx.lineTo(0, 10);
+        ctx.lineTo(-10, 0);
+        ctx.closePath();
+        ctx.fill();
+        
+        ctx.beginPath();
+        ctx.arc(-5, -5, 7, 0, Math.PI * 2);
+        ctx.arc(5, -5, 7, 0, Math.PI * 2);
+        ctx.fill();
+        
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        
+        if (p.life <= 0) {
+            particles.splice(i, 1);
+        }
+    }
+    ctx.restore();
+}
+
+// NIGHT SKY - Beautiful dark sky
+function drawSky() {
+    // Night gradient
+    const gradient = ctx.createLinearGradient(0, 0, 0, canvas.height);
+    gradient.addColorStop(0, '#0a0a2e');
+    gradient.addColorStop(0.3, '#1a1a5e');
+    gradient.addColorStop(0.6, '#2d2d7a');
+    gradient.addColorStop(1, '#1a1a3e');
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    
+    // Night clouds (darker)
+    ctx.save();
+    ctx.globalAlpha = 0.3;
+    for (let i = 0; i < 6; i++) {
+        const x = (i * 250 + camera * 0.08) % (canvas.width + 250) - 125;
+        const y = 60 + Math.sin(i) * 30;
+        const size = 35 + Math.sin(i * 0.7) * 15;
+        
+        ctx.fillStyle = 'rgba(255,255,255,0.4)';
+        ctx.beginPath();
+        ctx.arc(x, y, size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(x + 25, y - 8, size * 0.7, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(x - 25, y + 5, size * 0.6, 0, Math.PI * 2);
+        ctx.fill();
+    }
+    ctx.restore();
+    
+    // Beautiful night moon
+    const moonX = canvas.width * 0.8;
+    const moonY = canvas.height * 0.15;
+    
+    // Moon glow
+    const moonGlow = ctx.createRadialGradient(moonX, moonY, 10, moonX, moonY, 70);
+    moonGlow.addColorStop(0, 'rgba(255,255,255,0.5)');
+    moonGlow.addColorStop(0.5, 'rgba(221,160,221,0.3)');
+    moonGlow.addColorStop(1, 'rgba(138,43,226,0.1)');
+    ctx.fillStyle = moonGlow;
+    ctx.fillRect(moonX - 70, moonY - 70, 140, 140);
+    
+    // Moon body
+    const moonBody = ctx.createRadialGradient(moonX - 3, moonY - 3, 5, moonX, moonY, 25);
+    moonBody.addColorStop(0, '#f5f5dc');
+    moonBody.addColorStop(1, '#e6e6fa');
+    ctx.fillStyle = moonBody;
+    ctx.beginPath();
+    ctx.arc(moonX, moonY, 25, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Moon craters
+    ctx.fillStyle = 'rgba(200,200,200,0.4)';
+    ctx.beginPath();
+    ctx.arc(moonX - 8, moonY - 6, 4, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(moonX + 6, moonY + 8, 3, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Night stars - more prominent
+    ctx.fillStyle = 'rgba(255,255,255,0.9)';
+    for (let i = 0; i < 200; i++) {
+        const x = (i * 67) % canvas.width;
+        const y = (i * 93) % Math.floor(canvas.height * 0.7);
+        const twinkle = 0.4 + 0.6 * Math.sin(Date.now() * 0.003 + i * 0.3);
+        const size = i % 20 === 0 ? 2 : 1;
+        
+        ctx.save();
+        ctx.globalAlpha = twinkle;
+        ctx.shadowColor = '#fff';
+        ctx.shadowBlur = 6;
+        
+        if (i % 15 === 0) {
+            // Cross stars
+            ctx.translate(x, y);
+            ctx.rotate(Date.now() * 0.001 + i);
+            ctx.fillRect(-size/2, -size*2, size, size*4);
+            ctx.fillRect(-size*2, -size/2, size*4, size);
+        } else {
+            ctx.beginPath();
+            ctx.arc(x, y, size, 0, Math.PI * 2);
+            ctx.fill();
+        }
+        ctx.restore();
+    }
+}
+
+function drawHills() {
+    // Dark night hills
+    const farGrad = ctx.createLinearGradient(0, canvas.height * 0.55, 0, canvas.height * 0.65);
+    farGrad.addColorStop(0, '#2d2d4a');
+    farGrad.addColorStop(1, '#1a1a3a');
+    ctx.fillStyle = farGrad;
+    ctx.beginPath();
+    ctx.moveTo(0, canvas.height * 0.6);
+    for (let x = 0; x <= canvas.width; x += 20) {
+        const y = canvas.height * 0.6 + Math.sin((x + camera * 0.1) * 0.01) * 25;
+        ctx.lineTo(x, y);
+    }
+    ctx.lineTo(canvas.width, canvas.height);
+    ctx.lineTo(0, canvas.height);
+    ctx.closePath();
+    ctx.fill();
+    
+    // Near dark hills
+    const nearGrad = ctx.createLinearGradient(0, canvas.height * 0.68, 0, canvas.height * 0.78);
+    nearGrad.addColorStop(0, '#2a4a2a');
+    nearGrad.addColorStop(1, '#1a3a1a');
+    ctx.fillStyle = nearGrad;
+    ctx.beginPath();
+    ctx.moveTo(0, canvas.height * 0.72);
+    for (let x = 0; x <= canvas.width; x += 15) {
+        const y = canvas.height * 0.72 + Math.sin((x + camera * 0.3) * 0.005) * 35;
+        ctx.lineTo(x, y);
+    }
+    ctx.lineTo(canvas.width, canvas.height);
+    ctx.lineTo(0, canvas.height);
+    ctx.closePath();
+    ctx.fill();
+}
+
+function drawRoad() {
+    const gy = groundY(camera);
+    const roadY = gy + 10;
+    const roadHeight = Math.max(50, canvas.height * 0.12);
+    
+    // Dark road
+    const roadGrad = ctx.createLinearGradient(0, roadY, 0, roadY + roadHeight);
+    roadGrad.addColorStop(0, '#2a2a2a');
+    roadGrad.addColorStop(1, '#1a1a1a');
+    ctx.fillStyle = roadGrad;
+    ctx.fillRect(0, roadY, canvas.width, roadHeight);
+    
+    // Glowing road lines
+    ctx.strokeStyle = 'rgba(255,255,255,0.8)';
+    ctx.lineWidth = 4;
+    ctx.shadowColor = '#fff';
+    ctx.shadowBlur = 8;
+    ctx.setLineDash([20, 15]);
+    ctx.beginPath();
+    ctx.moveTo(0, roadY + roadHeight * 0.5);
+    ctx.lineTo(canvas.width, roadY + roadHeight * 0.5);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.shadowBlur = 0;
+}
+
+function drawBuilding(worldX, emoji, color, width = 120, height = 80) {
+    const x = worldX - camera;
+    const base = groundY(worldX) - height;
+    
+    if (x < -200 || x > canvas.width + 200) return;
+    
+    ctx.save();
+    ctx.shadowColor = 'rgba(0,0,0,0.6)';
+    ctx.shadowBlur = 15;
+    ctx.shadowOffsetY = 10;
+    
+    // Building with night lighting
+    const buildGrad = ctx.createLinearGradient(x - width/2, base - 40, x + width/2, base);
+    buildGrad.addColorStop(0, color);
+    buildGrad.addColorStop(1, color + '99');
+    ctx.fillStyle = buildGrad;
+    ctx.fillRect(x - width/2, base - 40, width, 40);
+    
+    // Roof
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.moveTo(x - width/2 - 10, base - 40);
+    ctx.lineTo(x, base - height);
+    ctx.lineTo(x + width/2 + 10, base - 40);
+    ctx.closePath();
+    ctx.fill();
+    
+    // Night window lights
+    if (Math.random() > 0.3) {
+        ctx.fillStyle = '#fff3a0';
+        ctx.fillRect(x - 15, base - 30, 12, 15);
+        ctx.fillRect(x + 3, base - 30, 12, 15);
+    }
+    
+    ctx.restore();
+    
+    // Glowing emoji
+    ctx.save();
+    ctx.shadowColor = '#fff';
+    ctx.shadowBlur = 12;
+    ctx.font = '26px system-ui';
+    ctx.fillText(emoji, x - 13, base - 50);
+    ctx.restore();
+}
+
+// Enhanced hamster bike (same cute hamsters from before)
+function drawCuteHamsterBike() {
+    const px = player.x - camera;
+    const py = player.y;
+    
+    if (px < -100 || px > canvas.width + 100) return;
+    
+    // Enhanced night shadow
+    const shadowGrad = ctx.createRadialGradient(px, py + 15, 0, px, py + 15, 45);
+    shadowGrad.addColorStop(0, 'rgba(0,0,0,0.4)');
+    shadowGrad.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = shadowGrad;
+    ctx.beginPath();
+    ctx.ellipse(px, py + 15, 45, 12, 0, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Wheels with night highlights
+    ctx.fillStyle = '#1a1a1a';
+    ctx.beginPath();
+    ctx.arc(px - 30, py, 20, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(px + 30, py, 20, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Wheel highlights
+    const wheelShine = ctx.createRadialGradient(px - 34, py - 6, 0, px - 34, py - 6, 8);
+    wheelShine.addColorStop(0, 'rgba(255,255,255,0.7)');
+    wheelShine.addColorStop(1, 'rgba(255,255,255,0.3)');
+    ctx.fillStyle = wheelShine;
+    ctx.beginPath();
+    ctx.arc(px - 34, py - 6, 6, 0, Math.PI * 2);
+    ctx.fill();
+    
+    const wheelShine2 = ctx.createRadialGradient(px + 26, py - 6, 0, px + 26, py - 6, 8);
+    wheelShine2.addColorStop(0, 'rgba(255,255,255,0.7)');
+    wheelShine2.addColorStop(1, 'rgba(255,255,255,0.3)');
+    ctx.fillStyle = wheelShine2;
+    ctx.beginPath();
+    ctx.arc(px + 26, py - 6, 6, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Bike frame with night glow
+    const frameGrad = ctx.createLinearGradient(px - 25, py - 30, px + 45, py);
+    frameGrad.addColorStop(0, '#ff6b9d');
+    frameGrad.addColorStop(0.5, '#ff8cb8');
+    frameGrad.addColorStop(1, '#ffb6e6');
+    ctx.strokeStyle = frameGrad;
+    ctx.lineWidth = 7;
+    ctx.shadowColor = 'rgba(255,105,180,0.6)';
+    ctx.shadowBlur = 10;
+    ctx.beginPath();
+    ctx.moveTo(px - 22, py - 28);
+    ctx.quadraticCurveTo(px + 8, py - 22, px + 38, py - 12);
+    ctx.lineTo(px + 42, py);
+    ctx.stroke();
+    
+    ctx.beginPath();
+    ctx.moveTo(px + 15, py - 20);
+    ctx.lineTo(px + 52, py - 38);
+    ctx.stroke();
+    ctx.shadowBlur = 0;
+    
+    // Boy hamster (same as before but with night glow)
+    ctx.save();
+    ctx.shadowColor = 'rgba(255,255,255,0.3)';
+    ctx.shadowBlur = 12;
+    
+    // Body
+    const boyBodyGrad = ctx.createRadialGradient(px - 12, py - 32, 5, px - 12, py - 32, 25);
+    boyBodyGrad.addColorStop(0, '#f5deb3');
+    boyBodyGrad.addColorStop(1, '#d2b48c');
+    ctx.fillStyle = boyBodyGrad;
+    ctx.beginPath();
+    ctx.ellipse(px - 12, py - 35, 18, 22, 0, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Head
+    const boyHeadGrad = ctx.createRadialGradient(px - 12, py - 40, 8, px - 12, py - 40, 18);
+    boyHeadGrad.addColorStop(0, '#fff8dc');
+    boyHeadGrad.addColorStop(1, '#f5deb3');
+    ctx.fillStyle = boyHeadGrad;
+    ctx.beginPath();
+    ctx.ellipse(px - 12, py - 42, 15, 17, 0, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Ears
+    ctx.fillStyle = '#daa520';
+    ctx.beginPath();
+    ctx.ellipse(px - 22, py - 52, 6, 9, -0.3, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.ellipse(px - 2, py - 52, 6, 9, 0.3, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Inner ears
+    ctx.fillStyle = '#ff69b4';
+    ctx.beginPath();
+    ctx.ellipse(px - 22, py - 52, 2.5, 5, -0.3, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.ellipse(px - 2, py - 52, 2.5, 5, 0.3, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Eyes with night sparkle
+    ctx.fillStyle = '#000';
+    ctx.beginPath();
+    ctx.arc(px - 18, py - 43, 4, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(px - 6, py - 43, 4, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Eye highlights
+    ctx.fillStyle = '#fff';
+    ctx.beginPath();
+    ctx.arc(px - 16, py - 45, 2, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(px - 4, py - 45, 2, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Nose
+    ctx.fillStyle = '#ff1493';
+    ctx.beginPath();
+    ctx.ellipse(px - 12, py - 36, 3, 2, 0, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Whiskers
+    ctx.strokeStyle = '#000';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(px - 28, py - 38);
+    ctx.lineTo(px - 22, py - 36);
+    ctx.moveTo(px - 28, py - 34);
+    ctx.lineTo(px - 22, py - 34);
+    ctx.moveTo(px + 2, py - 38);
+    ctx.lineTo(px + 8, py - 36);
+    ctx.moveTo(px + 2, py - 34);
+    ctx.lineTo(px + 8, py - 34);
+    ctx.stroke();
+    
+    // Cheeks
+    ctx.fillStyle = 'rgba(255,192,203,0.8)';
+    ctx.beginPath();
+    ctx.ellipse(px - 25, py - 36, 5, 4, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.ellipse(px + 1, py - 36, 5, 4, 0, 0, Math.PI * 2);
+    ctx.fill();
+    
+    ctx.restore();
+    
+    // Nannu hamster (enhanced)
+    ctx.save();
+    ctx.shadowColor = 'rgba(255,255,255,0.3)';
+    ctx.shadowBlur = 12;
+    
+    // Body
+    const nannuBodyGrad = ctx.createRadialGradient(px + 15, py - 30, 5, px + 15, py - 30, 22);
+    nannuBodyGrad.addColorStop(0, '#fffacd');
+    nannuBodyGrad.addColorStop(1, '#f0e68c');
+    ctx.fillStyle = nannuBodyGrad;
+    ctx.beginPath();
+    ctx.ellipse(px + 15, py - 32, 16, 20, 0, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Head
+    const nannuHeadGrad = ctx.createRadialGradient(px + 15, py - 38, 6, px + 15, py - 38, 16);
+    nannuHeadGrad.addColorStop(0, '#ffffff');
+    nannuHeadGrad.addColorStop(1, '#fff8dc');
+    ctx.fillStyle = nannuHeadGrad;
+    ctx.beginPath();
+    ctx.ellipse(px + 15, py - 40, 14, 16, 0, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Ears
+    ctx.fillStyle = '#ffd700';
+    ctx.beginPath();
+    ctx.ellipse(px + 6, py - 50, 5, 8, -0.3, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.ellipse(px + 24, py - 50, 5, 8, 0.3, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Inner ears
+    ctx.fillStyle = '#ff1493';
+    ctx.beginPath();
+    ctx.ellipse(px + 6, py - 50, 2, 4, -0.3, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.ellipse(px + 24, py - 50, 2, 4, 0.3, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Helmet if equipped
+    if (player.helmet) {
+        const helmetGrad = ctx.createRadialGradient(px + 15, py - 46, 6, px + 15, py - 46, 18);
+        helmetGrad.addColorStop(0, '#fff8e1');
+        helmetGrad.addColorStop(1, '#ffe38a');
+        ctx.fillStyle = helmetGrad;
+        ctx.beginPath();
+        ctx.arc(px + 15, py - 46, 16, 0, Math.PI * 2);
+        ctx.fill();
+        
+        // Helmet shine
+        const shineGrad = ctx.createRadialGradient(px + 10, py - 52, 0, px + 10, py - 52, 10);
+        shineGrad.addColorStop(0, 'rgba(255,255,255,0.8)');
+        shineGrad.addColorStop(1, 'rgba(255,255,255,0.2)');
+        ctx.fillStyle = shineGrad;
+        ctx.beginPath();
+        ctx.ellipse(px + 10, py - 52, 6, 8, -0.3, 0, Math.PI * 2);
+        ctx.fill();
+        
+        // Helmet strap
+        ctx.strokeStyle = '#daa520';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.arc(px + 15, py - 32, 12, 0.2, 2.94);
+        ctx.stroke();
+    }
+    
+    // Eyes
+    ctx.fillStyle = '#000';
+    ctx.beginPath();
+    ctx.arc(px + 9, py - 41, 4, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(px + 21, py - 41, 4, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Eye highlights
+    ctx.fillStyle = '#fff';
+    ctx.beginPath();
+    ctx.arc(px + 11, py - 43, 2.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(px + 23, py - 43, 2.5, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Eye sparkles
+    ctx.fillStyle = 'rgba(255,255,255,0.9)';
+    ctx.beginPath();
+    ctx.arc(px + 10, py - 40, 0.8, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(px + 22, py - 40, 0.8, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Nose
+    ctx.fillStyle = '#ff69b4';
+    ctx.beginPath();
+    ctx.ellipse(px + 15, py - 34, 3, 2, 0, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Whiskers
+    ctx.strokeStyle = '#000';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(px + 3, py - 36);
+    ctx.lineTo(px + 9, py - 34);
+    ctx.moveTo(px + 3, py - 32);
+    ctx.lineTo(px + 9, py - 32);
+    ctx.moveTo(px + 21, py - 36);
+    ctx.lineTo(px + 27, py - 34);
+    ctx.moveTo(px + 21, py - 32);
+    ctx.lineTo(px + 27, py - 32);
+    ctx.stroke();
+    
+    // Blush
+    ctx.fillStyle = 'rgba(255,105,180,0.9)';
+    ctx.beginPath();
+    ctx.ellipse(px + 28, py - 34, 4, 3, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.ellipse(px + 2, py - 34, 4, 3, 0, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Outfit with gradient
+    const colors = { red: '#ff9090', pink: '#ffb6e6', blue: '#a6d4ff' };
+    const outfitColor = colors[player.outfit] || '#ffb6e6';
+    const outfitGrad = ctx.createRadialGradient(px + 15, py - 26, 4, px + 15, py - 26, 12);
+    outfitGrad.addColorStop(0, outfitColor);
+    outfitGrad.addColorStop(1, outfitColor + 'cc');
+    ctx.fillStyle = outfitGrad;
+    ctx.beginPath();
+    ctx.ellipse(px + 15, py - 26, 10, 8, 0, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Bow
+    ctx.fillStyle = '#ff1493';
+    ctx.beginPath();
+    ctx.ellipse(px + 15, py - 22, 4, 3, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.ellipse(px + 11, py - 24, 3, 4, -0.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.ellipse(px + 19, py - 24, 3, 4, 0.5, 0, Math.PI * 2);
+    ctx.fill();
+    
+    ctx.restore();
+}
+
+// UI elements
+const bubbleHouse = document.getElementById('bubble-house');
+const bubbleMall = document.getElementById('bubble-mall');
+const bubbleFood = document.getElementById('bubble-food');
+const helmetRow = document.getElementById('helmetRow');
+const parkOverlay = document.getElementById('parkOverlay');
+const homeOverlay = document.getElementById('homeOverlay');
+
+// Bubble positioning
+function positionBubble(element, worldX, offset = 180) {
+    const screenX = Math.max(40, Math.min(canvas.width - 40, worldX - camera));
+    const screenY = groundY(worldX) - offset;
+    element.style.left = screenX + 'px';
+    element.style.top = screenY + 'px';
+}
+
+// Outfit selection
+bubbleHouse.addEventListener('click', function(e) {
+    const choice = e.target.closest('.choice');
+    if (choice && choice.dataset.dress) {
+        player.outfit = choice.dataset.dress;
+        gameState.outfitChosen = true;
+        helmetRow.style.display = 'flex';
+        addHearts(canvas.width * 0.5, canvas.height * 0.4, 30);
+        addSkyText("aaap cutu ho mere sirf mere cutuuu🌸✨");
+    }
+});
+
+// Helmet selection
+document.getElementById('helmetBtn').addEventListener('click', function() {
+    if (gameState.outfitChosen) {
+        gameState.helmetOn = true;
+        player.helmet = true;
+        bubbleHouse.classList.add('hide');
+        addHearts(canvas.width * 0.5, canvas.height * 0.4, 35);
+        addSkyText("Helmet pehno nannu aise nhi 🌙💕");
+    }
+});
+
+// Mall selection
+bubbleMall.addEventListener('click', function(e) {
+    const choice = e.target.closest('.choice');
+    if (choice) {
+        gameState.mallDone = true;
+        bubbleMall.classList.add('hide');
+        addHearts(canvas.width * 0.5, canvas.height * 0.4, 30);
+        addSkyText("️Nannu Meri aankho kaa tara ho na aap?💕");
+    }
+});
+
+// FIXED TEASING FOOD BUTTONS - WILL ACTUALLY MOVE NOW!
+let foodTeaseCount = 0;
+const noodleBtn = document.getElementById('noodleBtn');
+const pizzaBtn = document.getElementById('pizzaBtn');
+
+function moveButtonAwayFromClick(button, clickX, clickY) {
+    const buttonRect = button.getBoundingClientRect();
+    const buttonCenterX = buttonRect.left + buttonRect.width / 2;
+    const buttonCenterY = buttonRect.top + buttonRect.height / 2;
+    
+    // Calculate direction away from click
+    const deltaX = buttonCenterX - clickX;
+    const deltaY = buttonCenterY - clickY;
+    const distance = Math.sqrt(deltaX * deltaX + deltaY * deltaY);
+    
+    // Normalize and multiply by move distance
+    const moveDistance = 120;
+    const moveX = (deltaX / distance) * moveDistance;
+    const moveY = (deltaY / distance) * moveDistance;
+    
+    // Add some randomness
+    const randomX = (Math.random() - 0.5) * 60;
+    const randomY = (Math.random() - 0.5) * 60;
+    const rotation = (Math.random() - 0.5) * 360;
+    
+    button.style.transform = `translate(${moveX + randomX}px, ${moveY + randomY}px) rotate(${rotation}deg) scale(0.9)`;
+    button.style.transition = 'transform 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55)';
+    
+    console.log('Button moved away from click!', button.textContent);
+    
+    setTimeout(() => {
+        button.style.transition = 'transform 0.3s ease';
+    }, 400);
+}
+
+function setupTeasingButton(button) {
+    // Move away from clicks/touches
+    button.addEventListener('click', function(e) {
+        if (!gameState.foodDone && foodTeaseCount < 10) {
+            e.preventDefault();
+            e.stopPropagation();
+            moveButtonAwayFromClick(button, e.clientX, e.clientY);
+            foodTeaseCount++;
+            console.log('Click tease count:', foodTeaseCount);
+            return false;
+        }
+    });
+    
+    button.addEventListener('touchstart', function(e) {
+        if (!gameState.foodDone && foodTeaseCount < 10) {
+            e.preventDefault();
+            const touch = e.touches[0];
+            moveButtonAwayFromClick(button, touch.clientX, touch.clientY);
+            foodTeaseCount++;
+            console.log('Touch tease count:', foodTeaseCount);
+        }
+    });
+    
+    // Random auto-teasing
+    setInterval(() => {
+        if (!gameState.foodDone && Math.random() > 0.7) {
+            const randomX = Math.random() * canvas.width;
+            const randomY = Math.random() * canvas.height;
+            moveButtonAwayFromClick(button, randomX, randomY);
+            console.log('Auto tease triggered');
+        }
+    }, 2000 + Math.random() * 3000);
+}
+
+setupTeasingButton(noodleBtn);
+setupTeasingButton(pizzaBtn);
+
+// Enhanced food selection
+bubbleFood.addEventListener('click', function(e) {
+    const choice = e.target.closest('.choice');
+    if (choice) {
+        console.log('Food choice clicked:', choice.textContent, 'Tease count:', foodTeaseCount);
+        
+        if (choice.classList.contains('run') && foodTeaseCount < 10) {
+            // Don't let them select easily
+            if (foodTeaseCount === 3) {
+                addSkyText("Bohot Yaad aati h ");
+            } else if (foodTeaseCount === 6) {
+                addSkyText("Chiji Khaoge na? 💨");
+            } else if (foodTeaseCount === 9) {
+                addSkyText("Zuvuu mere bachee meri jaan im sorry 😅");
+            }
+            return;
+        }
+        
+        gameState.foodDone = true;
+        bubbleFood.classList.add('hide');
+        addHearts(canvas.width * 0.5, canvas.height * 0.4, 40);
+        
+        if (choice.classList.contains('run')) {
+            addSkyText("I bow down please forgive me 🎉💕");
+        } else {
+            addSkyText("Healthy Khaya Kro Nannu🥗✨");
+        }
+    }
+});
+
+// Park apology functionality
+document.getElementById('forgiveBtn').addEventListener('click', function() {
+    gameState.forgiven = true;
+    parkOverlay.style.display = 'none';
+    addHearts(canvas.width * 0.5, canvas.height * 0.4, 80);
+    addSkyText("Kal ki aur pehle ki ki gayi har gakti ke liye maaf krdo 🙏💕✨");
+});
+
+// Endless home game functionality
+let gameItems = ['flower', 'chocolate', 'heart', 'star', 'gift', 'ring', 'cake', 'teddy'];
+let currentGameLevel = 0;
+
+function addGameIcon(item, delay = 0) {
+    setTimeout(() => {
+        const gameArea = document.getElementById('gameArea');
+        const icon = document.createElement('button');
+        icon.className = 'game-icon appeared';
+        icon.dataset.item = item;
+        
+        const emojis = {
+            flower: '️💐', chocolate: '🍫', heart: '💖', star: '⭐',
+            gift: '🎁', ring: '🐹ྀི', cake: '🌷', teddy: '🧸',
+            diamond: '(🍝', crown: '👑', rose: '🌹'
+        };
+        
+        icon.textContent = emojis[item] || '❤️';
+        gameArea.appendChild(icon);
+        
+        // Add click handler
+        icon.addEventListener('click', function() {
+            addHearts(canvas.width * 0.5, canvas.height * 0.4, 20);
+            
+            // Add more items when clicked
+            currentGameLevel++;
+            const newItems = Math.min(3, currentGameLevel);
+            
+            for (let i = 0; i < newItems; i++) {
+                const randomItem = gameItems[Math.floor(Math.random() * gameItems.length)];
+                addGameIcon(randomItem, i * 200);
+            }
+            
+            // Special messages
+            if (currentGameLevel === 3) {
+                addSkyText("apke liye kuch gifts Im really sorry Jaan✨");
+            } else if (currentGameLevel === 6) {
+                addSkyText("Abse Nahi Krunga aise nannu lets goo shoppong 💕");
+            }
+        });
+    }, delay);
+}
+
+document.getElementById('closeHomeBtn').addEventListener('click', function() {
+    homeOverlay.style.display = 'none';
+    gameState.gameComplete = true;
+    addSkyText("Im Really Sorry Nanny Please mujhe maaf krdo! 💖");
+});
+
+// Set initial camera
+camera = Math.max(0, Math.min(WORLD.end - canvas.width * 0.5, player.x - canvas.width * 0.5));
+
+// Main game loop
+let lastTime = 0;
+function gameLoop(currentTime) {
+    const deltaTime = Math.min((currentTime - lastTime) / 1000, 0.016);
+    lastTime = currentTime;
+    
+    // Movement
+    const maxSpeed = player.max + (keys.nitro ? 4 : 0);
+    
+    if (keys.left) player.vx -= player.accel;
+    if (keys.right) player.vx += player.accel;
+    if (!keys.left && !keys.right) {
+        player.vx *= (1 - player.friction);
+        if (Math.abs(player.vx) < 0.01) player.vx = 0;
+    }
+    
+    if (player.vx > maxSpeed) player.vx = maxSpeed;
+    if (player.vx < -maxSpeed * 0.5) player.vx = -maxSpeed * 0.5;
+    
+    // Lock movement until helmet
+    if (!gameState.helmetOn) {
+        player.x = Math.min(player.x + player.vx, WORLD.house + 90);
+    } else {
+        player.x += player.vx;
+    }
+    
+    player.x = Math.max(50, Math.min(WORLD.end, player.x));
+    player.y = groundY(player.x) - 18;
+    
+    // Check park arrival
+    if (gameState.foodDone && !gameState.parkVisited && Math.abs(player.x - WORLD.park) < 30) {
+        gameState.parkVisited = true;
+        parkOverlay.style.display = 'flex';
+        addHearts(canvas.width * 0.5, canvas.height * 0.3, 60);
+    }
+    
+    // Check home arrival (after forgiveness)
+    if (gameState.forgiven && !gameState.homeVisited && Math.abs(player.x - WORLD.newhome) < 30) {
+        gameState.homeVisited = true;
+        homeOverlay.style.display = 'flex';
+        addHearts(canvas.width * 0.5, canvas.height * 0.3, 50);
+        // Start the endless game
+        setTimeout(() => {
+            addGameIcon('chocolate', 100);
+            addGameIcon('heart', 500);
+        }, 1000);
+    }
+    
+    // Camera follow
+    const targetCamera = player.x - canvas.width * 0.5;
+    camera += (targetCamera - camera) * 0.09;
+    camera = Math.max(0, Math.min(WORLD.end - canvas.width * 0.5, camera));
+    
+    // Clear and draw
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    
+    drawSky(); // Night sky!
+    drawSkyText();
+    drawHills();
+    drawRoad();
+    
+    // Buildings
+    drawBuilding(WORLD.house, '🏠', '#9c6dd7', 130, 85);
+    drawBuilding(WORLD.mall, '🛍️', '#7ab67a', 250, 95);
+    drawBuilding(WORLD.food, '🍜', '#ff9470', 230, 90);
+    
+    if (gameState.foodDone) {
+        drawBuilding(WORLD.park, '🌳', '#5db85d', 200, 100);
+    }
+    
+    if (gameState.forgiven) {
+        drawBuilding(WORLD.newhome, '🏡', '#8cb88c', 150, 95);
+    }
+    
+    // Cute hamster bike
+    drawCuteHamsterBike();
+    drawParticles();
+    
+    // Position bubbles
+    positionBubble(bubbleHouse, WORLD.house, 190);
+    positionBubble(bubbleMall, WORLD.mall, 200);
+    positionBubble(bubbleFood, WORLD.food, 190);
+    
+    // Show/hide bubbles
+    if (!gameState.helmetOn && !gameState.parkVisited) {
+        bubbleHouse.classList.remove('hide');
+    } else {
+        bubbleHouse.classList.add('hide');
+    }
+    
+    if (gameState.helmetOn && !gameState.mallDone && Math.abs(player.x - WORLD.mall) < 350) {
+        bubbleMall.classList.remove('hide');
+    } else {
+        bubbleMall.classList.add('hide');
+    }
+    
+    if (gameState.mallDone && !gameState.foodDone && Math.abs(player.x - WORLD.food) < 350) {
+        bubbleFood.classList.remove('hide');
+    } else {
+        bubbleFood.classList.add('hide');
+    }
+    
+    requestAnimationFrame(gameLoop);
+}
+
+// Start game
+console.log("Starting Complete Night Journey...");
+requestAnimationFrame(gameLoop);
+
+// Click hearts
+document.addEventListener('click', function(e) {
+    if (!e.target.closest('.bubble') && !e.target.closest('.controls') && 
+        !e.target.closest('.park-overlay') && !e.target.closest('.home-overlay')) {
+        addHearts(e.clientX, e.clientY, 20);
+    }
+});
+
+console.log("Complete setup with night sky, park, and endless home game ready! 🌙🐹💕");
+</script>
+</body>
+</html>
